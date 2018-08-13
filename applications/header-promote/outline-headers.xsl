@@ -22,7 +22,8 @@
   
   <xsl:function name="xsw:outline-level" as="xs:integer?">
     <xsl:param name="who" as="node()"/>
-    <xsl:variable name="outline-spec" select="replace($who/@style,'^.*xsweet\-outline\-level:\s*','')"/>
+    <!--<xsl:variable name="outline-spec" select="replace($who/@style,'^.*xsweet\-outline\-level:\s*','')"/>-->
+    <xsl:variable name="outline-spec" select="$who/@data-xsweet-outline-level"/>
     <xsl:variable name="outline-level" select="replace($outline-spec,'\D.*$','')"/>
     <xsl:if test="$outline-level castable as xs:integer">
       <xsl:sequence select="xs:integer($outline-level) + 1"/>

@@ -52,7 +52,7 @@ declare namespace xsw ="http://coko.foundation/xsweet";
   <xsl:variable name="mapping-spec" as="xs:string?"
     select="$method[matches(., '\.xml$')] ! (if (doc-available(.)) then (.) else ())"/>
 
-  <xsl:variable name="outlined" select="count(//p/@data-xsweet-outline-level gt 1)"/>
+  <xsl:variable name="outlined" select="count(//p[@data-xsweet-outline-level &gt; 1])"/>
 
 <!--XSweet mini-pipelining-language semantics:
 

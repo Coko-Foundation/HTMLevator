@@ -36,14 +36,17 @@
   <xsl:template match="text()">
     <!-- tokenize by splitting around spaces, plus leading punctuation characters except slashes
          (Gitlab HTMLevator Issue #8  -->
+
+    <xsl:variable name="tighter" as="xs:string" expand-text="true">(\p{{P}})({$country-codes}|{$tlds})(\p{{P}}|$)</xsl:variable>
+
     <xsl:analyze-string select="." regex="([\p{{P}}-[/]]$)|([\p{{P}}-[/]]?\s+)">
       <xsl:matching-substring>
         <xsl:value-of select="."/>
       </xsl:matching-substring>
       <xsl:non-matching-substring>
           <xsl:choose>
-            <!-- skip file URIs -->
-            <xsl:when test="matches(.,'file:/')">
+            <!-- skip file URIs and false hits on TLDs like 'catpic.jpg' -->
+            <xsl:when test="matches(.,'file:/') or not(matches(.,$tighter))">
               <xsl:value-of select="."/>
             </xsl:when>
             <xsl:when test="matches(.,$uri-match) and (. castable as xs:anyURI)">

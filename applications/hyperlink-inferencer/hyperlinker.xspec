@@ -2,12 +2,12 @@
 <x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
 stylesheet="hyperlink-inferencer.xsl"  xmlns="http://www.w3.org/1999/xhtml">
 
-  <x:scenario label="Raw file name">
+  <x:scenario label="Raw file names">
     <x:context>
-      <p>This: mycatpic.jpg.</p>
+      <p>This: mycatpic.jpg, and this: whatnot.txt.</p>
     </x:context>
-    <x:expect label="Linked">
-      <p>This: mycatpic.jpg.</p>
+    <x:expect label="Not linked">
+      <p>This: mycatpic.jpg, and this: whatnot.txt.</p>
     </x:expect>
   </x:scenario>
   <x:scenario label="With trailing slash">

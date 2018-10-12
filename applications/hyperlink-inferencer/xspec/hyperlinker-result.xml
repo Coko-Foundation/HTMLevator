@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="file:/C:/Users/Wendell/AppData/Roaming/com.oxygenxml/extensions/v20.1/frameworks/https___raw.githubusercontent.com_xspec_oXygen_XML_editor_xspec_support_master_build_update_site.xml/xspec.support-1.0.1/src/compiler/format-xspec-report.xsl"?>
+<x:report xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+          xmlns:xs="http://www.w3.org/2001/XMLSchema"
+          xmlns:test="http://www.jenitennison.com/xslt/unit-test"
+          xmlns:x="http://www.jenitennison.com/xslt/xspec"
+          xmlns="http://www.w3.org/1999/xhtml"
+          stylesheet="file:/C:/Users/Wendell/Documents/Gitlab/HTMLevator/applications/hyperlink-inferencer/hyperlink-inferencer.xsl"
+          date="2018-10-12T15:06:04.815-04:00">
+   <x:scenario>
+      <x:label>Raw file name</x:label>
+      <x:context>
+         <p>This: mycatpic.jpg.</p>
+      </x:context>
+      <x:result>
+         <p>This: <a href="http://mycatpic.jpg">mycatpic.jpg</a>.</p>
+      </x:result>
+      <x:test successful="false">
+         <x:label>Linked</x:label>
+         <x:expect>
+            <p>This: mycatpic.jpg.</p>
+         </x:expect>
+      </x:test>
+   </x:scenario>
+   <x:scenario>
+      <x:label>With trailing slash</x:label>
+      <x:context>
+         <p>This: http://www.arsdisputandi.org/</p>
+      </x:context>
+      <x:result>
+         <p>This: <a href="http://www.arsdisputandi.org/">http://www.arsdisputandi.org/</a>
+         </p>
+      </x:result>
+      <x:test successful="true">
+         <x:label>Linked</x:label>
+         <x:expect>
+            <p>This: <a href="http://www.arsdisputandi.org/">http://www.arsdisputandi.org/</a>
+            </p>
+         </x:expect>
+      </x:test>
+   </x:scenario>
+   <x:scenario>
+      <x:label>Big Grab Bag</x:label>
+      <x:context>
+         <html>
+            <head>
+               <meta charset="UTF-8"/>
+            </head>
+            <body>
+               <div>
+                  <p>
+                     <b>Here's some</b>
+                     <b> bold for</b>
+                     <b>you</b>.</p>
+                  <h1>Substitution macros</h1>
+                  <p>...the lion sleeps tonight...</p>
+                  <p>www.wendellpiez.com</p>
+                  <p>there's a file at ... file:/D:/Work/Projects/Customers/Coko/Data/url-reading-testing.html</p>
+                  <p>Hyperlink inferencing might work on any domain and many file formats</p>
+                  <p>http:where.are.we.now.com</p>
+                  <p>Here's a pretty insane one: http://www5.iadb.org/mif/ProgramsandProjects/AccesstoFinance/Remittances/tabid/215/language/en-US/Default.aspx okay?</p>
+                  <p>http://www.nmta.us/site/page.php?347</p>
+                  <p>http://www.profeco.gob.mx/envio/cuadros.asp</p>
+                  <p>ftp://ftp.my.site.org is also a link!</p>
+                  <p>http://www.ime.gob.mx/ime2/images/educacion_financiera/acuerdo_bancos_consulados.pdf</p>
+                  <p>and finally we have ... http://sccounty01.co.santa-cruz.ca.us/bds/Govstream/ASP/Display/PdfFinder.asp?Type=Agenda&amp;MeetingDate=20020618&amp;Filename=051.pdf</p>
+                  <p>Here's my home page: http://www.piez.org/wendell</p> also pellucidliterature.org.
+        </div>
+            </body>
+         </html>
+      </x:context>
+      <x:result>
+         <html>
+            <head>
+               <meta charset="UTF-8"/>
+            </head>
+            <body>
+               <div>
+                  <p>
+                     <b>Here's some</b>
+                     <b> bold for</b>
+                     <b>you</b>.</p>
+                  <h1>Substitution macros</h1>
+                  <p>...the lion sleeps tonight...</p>
+                  <p>
+                     <a href="http://www.wendellpiez.com">www.wendellpiez.com</a>
+                  </p>
+                  <p>there's a file at ... file:/D:/Work/Projects/Customers/Coko/Data/url-reading-testing.html</p>
+                  <p>Hyperlink inferencing might work on any domain and many file formats</p>
+                  <p>
+                     <a href="http://http:where.are.we.now.com">http:where.are.we.now.com</a>
+                  </p>
+                  <p>Here's a pretty insane one: <a href="http://www5.iadb.org/mif/ProgramsandProjects/AccesstoFinance/Remittances/tabid/215/language/en-US/Default.aspx">http://www5.iadb.org/mif/ProgramsandProjects/AccesstoFinance/Remittances/tabid/215/language/en-US/Default.aspx</a> okay?</p>
+                  <p>
+                     <a href="http://www.nmta.us/site/page.php?347">http://www.nmta.us/site/page.php?347</a>
+                  </p>
+                  <p>
+                     <a href="http://www.profeco.gob.mx/envio/cuadros.asp">http://www.profeco.gob.mx/envio/cuadros.asp</a>
+                  </p>
+                  <p>
+                     <a href="ftp://ftp.my.site.org">ftp://ftp.my.site.org</a> is also a link!</p>
+                  <p>
+                     <a href="http://www.ime.gob.mx/ime2/images/educacion_financiera/acuerdo_bancos_consulados.pdf">http://www.ime.gob.mx/ime2/images/educacion_financiera/acuerdo_bancos_consulados.pdf</a>
+                  </p>
+                  <p>and finally we have ... <a href="http://sccounty01.co.santa-cruz.ca.us/bds/Govstream/ASP/Display/PdfFinder.asp?Type=Agenda&amp;MeetingDate=20020618&amp;Filename=051.pdf">http://sccounty01.co.santa-cruz.ca.us/bds/Govstream/ASP/Display/PdfFinder.asp?Type=Agenda&amp;MeetingDate=20020618&amp;Filename=051.pdf</a>
+                  </p>
+                  <p>Here's my home page: <a href="http://www.piez.org/wendell">http://www.piez.org/wendell</a>
+                  </p> also <a href="http://pellucidliterature.org">pellucidliterature.org</a>.
+        </div>
+            </body>
+         </html>
+      </x:result>
+      <x:test successful="true">
+         <x:label>With links marked up in line</x:label>
+         <x:expect>
+            <html>
+               <head>
+                  <meta charset="UTF-8"/>
+               </head>
+               <body>
+                  <div>
+                     <p>
+                        <b>Here's some</b>
+                        <b> bold for</b>
+                        <b>you</b>.</p>
+                     <h1>Substitution macros</h1>
+                     <p>...the lion sleeps tonight...</p>
+                     <p>
+                        <a href="http://www.wendellpiez.com">www.wendellpiez.com</a>
+                     </p>
+                     <p>there's a file at ... file:/D:/Work/Projects/Customers/Coko/Data/url-reading-testing.html</p>
+                     <p>Hyperlink inferencing might work on any domain and many file formats</p>
+                     <p>
+                        <a href="http://http:where.are.we.now.com">http:where.are.we.now.com</a>
+                     </p>
+                     <p>Here's a pretty insane one: <a href="http://www5.iadb.org/mif/ProgramsandProjects/AccesstoFinance/Remittances/tabid/215/language/en-US/Default.aspx">http://www5.iadb.org/mif/ProgramsandProjects/AccesstoFinance/Remittances/tabid/215/language/en-US/Default.aspx</a> okay?</p>
+                     <p>
+                        <a href="http://www.nmta.us/site/page.php?347">http://www.nmta.us/site/page.php?347</a>
+                     </p>
+                     <p>
+                        <a href="http://www.profeco.gob.mx/envio/cuadros.asp">http://www.profeco.gob.mx/envio/cuadros.asp</a>
+                     </p>
+                     <p>
+                        <a href="ftp://ftp.my.site.org">ftp://ftp.my.site.org</a> is also a link!</p>
+                     <p>
+                        <a href="http://www.ime.gob.mx/ime2/images/educacion_financiera/acuerdo_bancos_consulados.pdf">http://www.ime.gob.mx/ime2/images/educacion_financiera/acuerdo_bancos_consulados.pdf</a>
+                     </p>
+                     <p>and finally we have ... <a href="http://sccounty01.co.santa-cruz.ca.us/bds/Govstream/ASP/Display/PdfFinder.asp?Type=Agenda&amp;MeetingDate=20020618&amp;Filename=051.pdf">http://sccounty01.co.santa-cruz.ca.us/bds/Govstream/ASP/Display/PdfFinder.asp?Type=Agenda&amp;MeetingDate=20020618&amp;Filename=051.pdf</a>
+                     </p>
+                     <p>Here's my home page: <a href="http://www.piez.org/wendell">http://www.piez.org/wendell</a>
+                     </p> also <a href="http://pellucidliterature.org">pellucidliterature.org</a>.
+        </div>
+               </body>
+            </html>
+         </x:expect>
+      </x:test>
+   </x:scenario>
+</x:report>

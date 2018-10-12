@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
+stylesheet="hyperlink-inferencer.xsl"  xmlns="http://www.w3.org/1999/xhtml">
+
+  <x:scenario label="Raw file name">
+    <x:context>
+      <p>This: mycatpic.jpg.</p>
+    </x:context>
+    <x:expect label="Linked">
+      <p>This: mycatpic.jpg.</p>
+    </x:expect>
+  </x:scenario>
+  <x:scenario label="With trailing slash">
+  <x:context>
+    <p>This: http://www.arsdisputandi.org/</p>
+  </x:context>
+  <x:expect label="Linked">
+    <p>This: <a href="http://www.arsdisputandi.org/">http://www.arsdisputandi.org/</a></p>   </x:expect>
+</x:scenario>
+<x:scenario label="Big Grab Bag">
+  <x:context>
+    <html>
+      <head>
+        <meta charset="UTF-8"/>
+      </head>
+      <body>
+        <div>
+          <p><b>Here's some</b><b> bold for</b> <b>you</b>.</p>
+          <h1>Substitution macros</h1>
+          <p>...the lion sleeps tonight...</p>
+          <p>www.wendellpiez.com</p>
+          <p>there's a file at ... file:/D:/Work/Projects/Customers/Coko/Data/url-reading-testing.html</p>
+          <p>Hyperlink inferencing might work on any domain and many file formats</p>
+          <p>http:where.are.we.now.com</p>
+          <p>Here's a pretty insane one: http://www5.iadb.org/mif/ProgramsandProjects/AccesstoFinance/Remittances/tabid/215/language/en-US/Default.aspx okay?</p>
+          <p>http://www.nmta.us/site/page.php?347</p>
+          <p>http://www.profeco.gob.mx/envio/cuadros.asp</p>
+          <p>ftp://ftp.my.site.org is also a link!</p> <p>http://www.ime.gob.mx/ime2/images/educacion_financiera/acuerdo_bancos_consulados.pdf</p>
+          <p>and finally we have ... http://sccounty01.co.santa-cruz.ca.us/bds/Govstream/ASP/Display/PdfFinder.asp?Type=Agenda&amp;MeetingDate=20020618&amp;Filename=051.pdf</p>
+          <p>Here's my home page: http://www.piez.org/wendell</p> also pellucidliterature.org.
+        </div>
+      </body>
+    </html>
+    
+  </x:context>
+  <x:expect label="With links marked up in line">
+    <html xmlns="http://www.w3.org/1999/xhtml">
+      <head>
+        <meta charset="UTF-8" />
+      </head>
+      <body>
+        <div>
+          <p>
+            <b>Here's some</b>
+            <b> bold for</b>
+            <b>you</b>.</p>
+          <h1>Substitution macros</h1>
+          <p>...the lion sleeps tonight...</p>
+          <p>
+            <a href="http://www.wendellpiez.com">www.wendellpiez.com</a>
+          </p>
+          <p>there's a file at ... file:/D:/Work/Projects/Customers/Coko/Data/url-reading-testing.html</p>
+          <p>Hyperlink inferencing might work on any domain and many file formats</p>
+          <p>
+            <a href="http://http:where.are.we.now.com">http:where.are.we.now.com</a>
+          </p>
+          <p>Here's a pretty insane one: <a href="http://www5.iadb.org/mif/ProgramsandProjects/AccesstoFinance/Remittances/tabid/215/language/en-US/Default.aspx">http://www5.iadb.org/mif/ProgramsandProjects/AccesstoFinance/Remittances/tabid/215/language/en-US/Default.aspx</a> okay?</p>
+          <p>
+            <a href="http://www.nmta.us/site/page.php?347">http://www.nmta.us/site/page.php?347</a>
+          </p>
+          <p>
+            <a href="http://www.profeco.gob.mx/envio/cuadros.asp">http://www.profeco.gob.mx/envio/cuadros.asp</a>
+          </p>
+          <p>
+            <a href="ftp://ftp.my.site.org">ftp://ftp.my.site.org</a> is also a link!</p>
+          <p>
+            <a href="http://www.ime.gob.mx/ime2/images/educacion_financiera/acuerdo_bancos_consulados.pdf">http://www.ime.gob.mx/ime2/images/educacion_financiera/acuerdo_bancos_consulados.pdf</a>
+          </p>
+          <p>and finally we have ... <a href="http://sccounty01.co.santa-cruz.ca.us/bds/Govstream/ASP/Display/PdfFinder.asp?Type=Agenda&amp;MeetingDate=20020618&amp;Filename=051.pdf">http://sccounty01.co.santa-cruz.ca.us/bds/Govstream/ASP/Display/PdfFinder.asp?Type=Agenda&amp;MeetingDate=20020618&amp;Filename=051.pdf</a>
+          </p>
+          <p>Here's my home page: <a href="http://www.piez.org/wendell">http://www.piez.org/wendell</a>
+          </p> also <a href="http://pellucidliterature.org">pellucidliterature.org</a>.
+        </div>
+      </body>
+    </html>
+  </x:expect>
+</x:scenario>
+
+
+</x:description>

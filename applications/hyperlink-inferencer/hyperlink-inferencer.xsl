@@ -29,9 +29,14 @@
      something not punctuation, followed by dot, followed by country code or TLD -->
   <xsl:variable name="uri-match" as="xs:string" expand-text="true">\P{{P}}\.({$country-codes}|{$tlds})</xsl:variable>
  
+<!--  The rationale of the logic is as follows: uri-match is fairly greedy, accepting anything that looks like it
+  *might* be (or have) a URI *after the text has been split around white space*. This means that our regex can
+  be loose - because we back it up by using the XPath 'castable as' operator to screen out the non-URIs from
+  the URIs. Under testing this appears to work surprisingly well. -->
   <xsl:template match="text()">
-    <!-- tokenize by splitting around spaces, plus leading punctuation characters  -->
-    <xsl:analyze-string select="." regex="\p{{P}}$|\p{{P}}?\s+">
+    <!-- tokenize by splitting around spaces, plus leading punctuation characters except slashes
+         (Gitlab HTMLevator Issue #8  -->
+    <xsl:analyze-string select="." regex="([\p{{P}}-[/]]$)|([\p{{P}}-[/]]?\s+)">
       <xsl:matching-substring>
         <xsl:value-of select="."/>
       </xsl:matching-substring>

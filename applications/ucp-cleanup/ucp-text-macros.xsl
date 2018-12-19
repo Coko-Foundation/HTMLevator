@@ -58,6 +58,10 @@
   <xsl:variable as="xs:string" name="space">[&#x20;&#xA;]</xsl:variable>
   
   <xsl:variable name="operations" expand-text="yes" as="element(xsw:sequence)">
+    <sequence xmlns="http://coko.foundation/xsweet"/>
+  </xsl:variable>
+      
+  <xsl:variable name="operations-real" expand-text="yes" as="element(xsw:sequence)">
     <sequence xmlns="http://coko.foundation/xsweet">
       <!-- Two adjacent hyphens become an em dash: "\-\-" (escaped in regex) becomes "—" -->
       <match replace="&#x2014;">\-\-</match>
@@ -134,7 +138,7 @@
       <match replace="B.C.">B\.&#xA0;C\.</match>
 
       <!-- subsequence to perform all quotation mark munging -->
-      <munge-quotes/>
+      <!--<munge-quotes/>-->
       
       
       <!-- Punctuation-related cleanup - spaces before certain punctuation signs -    -->
@@ -158,6 +162,82 @@
     </xsl:apply-templates>
   </xsl:template>
   
+<!-- To handle overlap problems within paragraphs, we are doing the sneakiest thing ever. -->
+<!-- We match paragraphs and process them to perform all text-node level replacements.
+     The result is an XML tree (representing the result).
+     We then post-process this tree by producing a string result of operating a new series of  replacements
+    on the string.
+  Then we rewrite our temporary tree using the new string to replace its text nodes, node by node, using sibling recursion
+  and a (tunneled) parameter. -->
+  
+  <xsl:template match="p">
+    <xsl:variable name="result-tree">
+      <xsl:next-match/>
+    </xsl:variable>
+    <!--<xsl:copy-of select="$result-tree"/>-->
+    
+    <xsl:variable as="element(xsw:sequence)" name="munge-instruction">
+      <sequence xmlns="http://coko.foundation/xsweet">
+        <munge-quotes/>
+    </sequence>
+    </xsl:variable>
+ 
+    <xsl:variable name="munged-string">
+      <xsl:apply-templates select="$munge-instruction">
+        <!-- Original will be text node value; returned will be munged. -->
+        <xsl:with-param name="original" as="text()">
+          <xsl:value-of select="string(.)"/>
+        </xsl:with-param>
+      </xsl:apply-templates>
+    </xsl:variable>
+    
+<!-- Now for the magic - we rewrite $result-tree except stitching the replacement string in to replace its values. -->
+<!-- This is about Level 20 XSLT -    -->
+    
+    <xsl:apply-templates select="$result-tree" mode="stitch">
+      <xsl:with-param name="thread" select="$munged-string" tunnel="yes"/>
+    </xsl:apply-templates>
+  </xsl:template>
+
+  <xsl:template match="document-node()" mode="stitch">
+    <xsl:apply-templates mode="stitch">
+      <xsl:with-param name="from" select="." tunnel="yes"/>
+    </xsl:apply-templates>
+  </xsl:template>
+  
+<!-- 'stitch' mode performs a sibling traversal, crawling through $result-tree one node at a time ... -->
+  <xsl:template match="node()" mode="stitch">
+    <xsl:param name="from"   required="yes" tunnel="yes" as="node()"/>
+    <xsl:param name="thread" required="yes" tunnel="yes" as="xs:string"/>
+    <xsl:if test="$from intersect ancestor::node()">
+      
+    <xsl:copy>
+      <xsl:copy-of select="@*"/>
+      <xsl:apply-templates select="node()[1]" mode="#current">
+        <!-- $from will limit the scope of text nodes to be emitted here. -->
+        <xsl:with-param name="from" tunnel="yes" select="."/>
+      </xsl:apply-templates>
+    </xsl:copy>
+      <xsl:apply-templates select="following::node()[1]" mode="#current">
+        <xsl:with-param tunnel="yes" name="thread" select="substring($thread,(string-length(.) + 1))"/>
+      </xsl:apply-templates>
+    </xsl:if>
+  </xsl:template>
+  
+  <xsl:template match="text()" mode="stitch" priority="10">
+    <xsl:param name="from"   required="yes" tunnel="yes" as="element()"/>
+    <xsl:param name="thread" required="yes" tunnel="yes" as="xs:string"/>
+    <!-- we nip off and stitch in a string-length's worth of $hem -->
+    <xsl:if test="$from intersect ancestor::*">
+    <xsl:value-of select="substring($thread,1,string-length(.))"/>
+
+<!-- Having emitted a string-length of thread, we pass only the remaining length forward ...  -->
+    <xsl:apply-templates select="following::node()[1]" mode="#current">
+      <xsl:with-param tunnel="yes" name="thread" select="substring($thread,(string-length(.) + 1))"/>
+    </xsl:apply-templates>
+    </xsl:if>
+  </xsl:template>
+  
   <!--<xsl:template match="body//text()">
     <text>
       <i><xsl:value-of select="."/></i>
@@ -176,10 +256,11 @@
   </xsl:template>
   
   <xsl:template match="xsw:sequence" as="xs:string">
-    <xsl:param name="original" as="text()"/>
+    <!-- Original is only provided for processing text nodes -->
+    <xsl:param name="original" as="text()?"/>
     <xsl:param name="starting" as="xs:string" select="string($original)"/>
     <xsl:iterate select="*">
-      <xsl:param name="original" select="$original" as="text()"/>
+      <xsl:param name="original" select="$original" as="text()?"/>
       <xsl:param name="str"      select="$starting" as="xs:string"/>
       <xsl:on-completion select="$str"/>
       <xsl:next-iteration>

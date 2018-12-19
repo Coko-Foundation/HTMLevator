@@ -37,7 +37,6 @@
     <xsl:param    name="sourcedoc" as="document-node()"/>
     <xsl:variable name="xslt-spec" select="."/>
     <xsl:variable name="runtime"   select="map {
-      'xslt-version'        : xs:decimal($xslt-spec/@version),
       'stylesheet-location' : string($xslt-spec),
       'source-node'         : $sourcedoc }" />
     <!-- The function returns a map; primary results are under 'output'

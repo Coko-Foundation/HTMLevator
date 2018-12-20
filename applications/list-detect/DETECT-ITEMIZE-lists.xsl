@@ -10,6 +10,7 @@
   <xsl:variable name="transformation-sequence">
     <xsw:transform version="3.0">detect-numbered-lists.xsl</xsw:transform>
     <xsw:transform version="3.0">itemize-detected-lists.xsl</xsw:transform>
+    <xsw:transform version="3.0">scrub-literal-numbering-lists.xsl</xsw:transform>
   </xsl:variable>
   
   <!-- Dummy template quiets anxious XSLT engines when HTML is provided as input. -->

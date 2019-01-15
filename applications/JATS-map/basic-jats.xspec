@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec" stylesheet="xhtml-jats.xsl">
+  <x:scenario label="Basic inlines">
+    <x:context>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+        <p>
+          <a href="file.html">external link</a>
+          <a href="#target">internal link</a>
+          <b>bold</b>
+          <!--<br/> break-->
+          <cite>cite</cite>
+          <code>inline code</code>
+          <em>emphasis</em>
+          <i>italic</i>
+          <q>quoth</q>
+          <strong>strong</strong>
+          <sub>subscript</sub>
+          <sup>superscript</sup>
+          <u>underline</u>
+          
+        </p>
+        <p id="target">Target p with id</p>
+        
+      </body>
+      
+    </x:context>
+
+    <x:expect label="JATS result">
+      <body>
+      <p>
+        <ext-link xlink:href="file.html" xmlns:xlink="http://www.w3.org/1999/xlink">external link</ext-link>
+        <xref rid="target">internal link</xref>
+        <bold>bold</bold>
+        <mixed-citation>cite</mixed-citation>
+        <code>inline code</code>
+        <italic>emphasis</italic>
+        <italic>italic</italic>
+        <styled-content style="quoted">quoth</styled-content>
+        <bold>strong</bold>
+        <sub>subscript</sub>
+        <sup>superscript</sup>
+        <underline>underline</underline>
+      </p>
+        <p id="target">Target p with id</p>
+      </body>
+    </x:expect></x:scenario>
+  <x:scenario label="Lists of whatever sort">
+    <x:context>
+      <ul>
+        <li>Here's stuff in a list</li>
+      </ul>
+      <ul>
+        <li><p>Here's stuff in a list</p>
+          <p>but structured with paragraphs</p></li>
+        <li><p>Another item</p></li>
+        <li>list item with <br/> implicit structure</li>
+      </ul>
+    </x:context>
+  </x:scenario>
+</x:description>

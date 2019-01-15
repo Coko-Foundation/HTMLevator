@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="file:/C:/Users/Wendell/AppData/Roaming/com.oxygenxml/extensions/v20.1/frameworks/https___raw.githubusercontent.com_xspec_oXygen_XML_editor_xspec_support_master_build_update_site.xml/xspec.support-1.0.1/src/compiler/format-xspec-report.xsl"?>
+<x:report xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+          xmlns:xs="http://www.w3.org/2001/XMLSchema"
+          xmlns:test="http://www.jenitennison.com/xslt/unit-test"
+          xmlns:x="http://www.jenitennison.com/xslt/xspec"
+          stylesheet="file:/C:/Users/Wendell/Documents/Gitlab/HTMLevator/applications/JATS-map/xhtml-jats.xsl"
+          date="2019-01-08T11:17:02.165-05:00">
+   <x:scenario>
+      <x:label>Basic inlines</x:label>
+      <x:context>
+         <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>
+               <a href="file.html">external link</a>
+               <a href="#target">internal link</a>
+               <b>bold</b>
+               <!--<br/> break-->
+               <cite>cite</cite>
+               <code>inline code</code>
+               <em>emphasis</em>
+               <i>italic</i>
+               <q>quoth</q>
+               <strong>strong</strong>
+               <sub>subscript</sub>
+               <sup>superscript</sup>
+               <u>underline</u>
+            </p>
+            <p id="target">Target p with id</p>
+         </body>
+      </x:context>
+      <x:result>
+         <body>
+            <p>
+               <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="file.html">external link</ext-link>
+               <xref rid="target">internal link</xref>
+               <bold>bold</bold>
+               <mixed-citation>cite</mixed-citation>
+               <code>inline code</code>
+               <italic>emphasis</italic>
+               <italic>italic</italic>
+               <styled-content style="quoted">quoth</styled-content>
+               <bold>strong</bold>
+               <sub>subscript</sub>
+               <sup>superscript</sup>
+               <underline>underline</underline>
+            </p>
+            <p id="target">Target p with id</p>
+         </body>
+      </x:result>
+      <x:test successful="true">
+         <x:label>JATS result</x:label>
+         <x:expect>
+            <body>
+               <p>
+                  <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="file.html">external link</ext-link>
+                  <xref rid="target">internal link</xref>
+                  <bold>bold</bold>
+                  <mixed-citation>cite</mixed-citation>
+                  <code>inline code</code>
+                  <italic>emphasis</italic>
+                  <italic>italic</italic>
+                  <styled-content style="quoted">quoth</styled-content>
+                  <bold>strong</bold>
+                  <sub>subscript</sub>
+                  <sup>superscript</sup>
+                  <underline>underline</underline>
+               </p>
+               <p id="target">Target p with id</p>
+            </body>
+         </x:expect>
+      </x:test>
+   </x:scenario>
+   <x:scenario>
+      <x:label>Lists of whatever sort</x:label>
+      <x:context>
+         <ul>
+            <li>Here's stuff in a list</li>
+         </ul>
+         <ul>
+            <li>
+               <p>Here's stuff in a list</p>
+               <p>but structured with paragraphs</p>
+            </li>
+            <li>
+               <p>Another item</p>
+            </li>
+            <li>list item with <br/> implicit structure</li>
+         </ul>
+      </x:context>
+   </x:scenario>
+</x:report>

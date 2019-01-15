@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Article Authoring DTD with MathML3 v1.1 20151215//EN"
+  "JATS-articleauthoring1-mathml3.dtd">
+<article dtd-version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:mml="http://www.w3.org/1998/Math/MathML">
+  <front>
+    <article-meta>
+      <title-group>
+        <article-title/>
+      </title-group>
+      <contrib-group>
+        <contrib>
+          <contrib-id/>
+          <name>
+            <surname/>
+            <given-names/>
+          </name>
+        </contrib>
+      </contrib-group>
+      <abstract>
+        <p></p>
+      </abstract>
+    </article-meta>
+  </front>
+  <body>
+    <p>
+      <!--<a href="file.html">external link</a>-->
+      <ext-link xlink:href="file.html">external link</ext-link>
+      <!--<a href="#t">internal link</a>-->
+      <xref rid="t">internal link</xref>
+      <!--<b>bold</b>-->
+      <bold>bold</bold>
+      <!--<br/> break-->
+      <!--<cite>cite</cite>-->
+      <code>inline code</code>
+      <!--<em>emphasis</em> JATS has no generic 'emph' equivalent -->
+      <italic>emphasis</italic>
+      <!--<i>italic</i>-->
+      <italic>italic</italic>
+      <!--<q>quoth</q>-->
+      <styled-content style="quoted"></styled-content>
+      <!--<strong>strong</strong>-->
+      <bold>strong</bold>
+      
+      <sub>subscript</sub>
+      <sup>superscript</sup>
+      <!--<u>underline</u>-->
+      <underline>underline</underline>
+      
+    </p>
+    <p id="t"/>
+    <!--<ul>
+      <li>Here's stuff in a list</li>
+    </ul>-->
+    <!--<ul>
+      <li><p>Here's stuff in a list</p>
+        <p>but structured with paragraphs</p></li>
+      <li><p>Another item</p></li>
+      <li>list item with <br/> implicit structure</li>
+    </ul>-->
+  </body>
+
+</article>

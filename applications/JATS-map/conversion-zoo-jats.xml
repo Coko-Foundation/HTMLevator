@@ -1,0 +1,137 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Article Authoring DTD with MathML3 v1.1 20151215//EN" "JATS-articleauthoring1-mathml3.dtd">
+<article xmlns:xlink="http://www.w3.org/1999/xlink"
+         xmlns:mml="http://www.w3.org/1998/Math/MathML"
+         dtd-version="1.1">
+   <front>
+      <article-meta>
+         <title-group>
+            <article-title/>
+         </title-group>
+         <contrib-group>
+            <contrib>
+               <name>
+                  <surname/>
+                  <given-names/>
+               </name>
+            </contrib>
+         </contrib-group>
+         <abstract>
+            <p/>
+         </abstract>
+      </article-meta>
+   </front>
+   <body>
+      <sec>
+         <title/>
+         <sec>
+            <title>Specimen Document</title>
+            <p/>
+            <p>Here’s a specimen document for purposes of testing XSweet support for conversion from HTML to JATS.</p>
+            <p>We start as a Word document so as to be able to produce “typical” HTML Typescript as produced by XSweet. This enables us to map the specific sorts of results we are likely to see there, including “peculiar” and uncontrolled inputs such as footnotes, etc. with their implicit target semantics.</p>
+            <sec>
+               <title>Formatting</title>
+               <p>Formatting includes inline stuff such as <bold>bold</bold>, <italic>italics</italic>, <underline>underlines</underline>, <sup>super</sup>script and <sub>sub</sub>script.</p>
+            </sec>
+            <sec>
+               <title>Sections</title>
+               <p>Sections are implicit, but might result from a successful XSweet section induction process. So we might wish to model them as well. They will be represented by <named-content content-type="xsw_fontConsolas9pt"/> elements without non-div following siblings…</p>
+            </sec>
+            <sec>
+               <title>Lists</title>
+               <p>We have lists, including the usual sorts:</p>
+               <list list-type="bullet">
+                  <list-item>
+                     <p>Bullet item one</p>
+                  </list-item>
+                  <list-item>
+                     <p>Second bullet</p>
+                  </list-item>
+                  <list-item>
+                     <p>Third bullet</p>
+                  </list-item>
+                  <list-item>
+                     <p>Fourth bullet</p>
+                  </list-item>
+               </list>
+               <p>And numbered lists</p>
+               <list list-type="bullet">
+                  <list-item>
+                     <p>Numbered item one</p>
+                  </list-item>
+                  <list-item>
+                     <p>Number two</p>
+                  </list-item>
+                  <list-item>
+                     <p>Number three</p>
+                  </list-item>
+                  <list-item>
+                     <p>Number four</p>
+                  </list-item>
+               </list>
+               <p>Tables</p>
+               <p>If you thought we’d neglects tables you are regrettably incorrect!</p>
+               <table-wrap>
+                  <table>
+                     <tr>
+                        <td>
+                           <p>One</p>
+                        </td>
+                        <td>
+                           <p>Two</p>
+                        </td>
+                        <td>
+                           <p>Three</p>
+                        </td>
+                        <td>
+                           <p>Four</p>
+                        </td>
+                     </tr>
+                     <tr>
+                        <td>
+                           <p>Ichi</p>
+                        </td>
+                        <td>
+                           <p>Ni</p>
+                        </td>
+                        <td>
+                           <p>San</p>
+                        </td>
+                        <td>
+                           <p>Shi</p>
+                        </td>
+                     </tr>
+                     <tr>
+                        <td>
+                           <p>Eins</p>
+                        </td>
+                        <td>
+                           <p>Zwei</p>
+                        </td>
+                        <td>
+                           <p>Drei</p>
+                        </td>
+                        <td>
+                           <p>Vier</p>
+                        </td>
+                     </tr>
+                  </table>
+               </table-wrap>
+               <p>
+                  <target id="docx-bookmark_0"/>
+                  <xref rid="docx-bookmark_0"/>
+               </p>
+               <p/>
+               <p/>
+            </sec>
+         </sec>
+      </sec>
+      <sec>
+         <title/>
+      </sec>
+      <sec>
+         <title/>
+      </sec>
+   </body>
+</article>

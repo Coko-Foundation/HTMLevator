@@ -11,7 +11,7 @@
   <xsl:mode on-no-match="shallow-copy"/>
 
 <!-- find all li:p s and scrub the leading numeral(s) + . + ws -->
-  <xsl:template match="li/p">
+  <xsl:template match="li/p[1]">
     <xsl:value-of select='replace(., "^\s*\d+\.\s+", "")'/>
   </xsl:template>
 

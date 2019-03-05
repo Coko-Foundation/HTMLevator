@@ -56,7 +56,7 @@
         </xsw:copy>
       </xsw:template>
 
-      <xsl:apply-templates select="div[@class='grouped']/div[@class='hX']/*" mode="xslt-produce"/>
+      <xsl:apply-templates select="child::div[@class='grouped']/div[@class='hX']/*" mode="xslt-produce"/>
       <!--<xsl:apply-templates mode="xslt-produce" select="$p-proxies-grouped/*"/>-->
       
       <xsl:if test="not($debug-mode='silent')">

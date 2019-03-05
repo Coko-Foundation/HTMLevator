@@ -280,7 +280,13 @@
     <!-- permits empty xsw:match as a no-op -->
     <xsl:choose>
       <xsl:when test="matches(.,'\S')">
-        <xsl:sequence select="replace($str,string(.),(@replace,'')[1], 's')"/>
+        <xsl:variable name="replacement" select="if (exists(@replace)) then string(@replace) else ''"/>
+        <xsl:message>
+          <xsl:value-of select=" '[' || $str || ']'"/>
+          <xsl:text> : </xsl:text>
+          <xsl:value-of select="string(.)"/>
+        </xsl:message>
+        <xsl:sequence select="replace($str,string(.),$replacement, 's')"/>
       </xsl:when>
       <xsl:otherwise>
         <xsl:sequence select="$str"/>
@@ -457,7 +463,7 @@
           -->
       
       <!-- $livechar is any character except a space or quotation mark (open, close or straight) -->
-      <xsl:variable name="livechar">[^\s\p{Ps}\p{Pe}"']</xsl:variable>
+      <xsl:variable name="livechar">[^\s\p{{Ps}}\p{{Pe}}"']</xsl:variable>
       <xsl:variable name="singles">['&rsquo;&lsquo;]</xsl:variable>
       <xsl:variable name="doubles">["&rdquo;&ldquo;]</xsl:variable>
       

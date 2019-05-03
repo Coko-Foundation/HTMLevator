@@ -5,7 +5,7 @@
   xmlns:xsw="http://coko.foundation/xsweet"
   exclude-result-prefixes="#all">
 
-  <xsl:output method="xml" indent="yes" omit-xml-declaration="yes"/>
+  <xsl:output method="xml" indent="no" omit-xml-declaration="yes"/>
   
   <xsl:variable name="transformation-sequence">
     <xsw:transform version="3.0">detect-numbered-lists.xsl</xsw:transform>

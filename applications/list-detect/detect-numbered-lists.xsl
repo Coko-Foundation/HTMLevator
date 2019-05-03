@@ -8,7 +8,7 @@
 
   exclude-result-prefixes="#all">
 
-  <xsl:output method="xml" indent="yes" omit-xml-declaration="yes"/>
+  <xsl:output method="xml" indent="no" omit-xml-declaration="yes"/>
 
 <!--identity template-->
 <!--The first template just says "keep going". It matches any time a node is processed, for which there is no better template.

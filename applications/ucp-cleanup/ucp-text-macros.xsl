@@ -463,7 +463,7 @@
           -->
       
       <!-- $livechar is any character except a space or quotation mark (open, close or straight) -->
-      <xsl:variable name="livechar">[^\s\p{Ps}\p{Pe}"']</xsl:variable>
+      <xsl:variable name="livechar">[^\s\p{{Ps}}\p{{Pe}}"']</xsl:variable>
       <xsl:variable name="singles">['&rsquo;&lsquo;]</xsl:variable>
       <xsl:variable name="doubles">["&rdquo;&ldquo;]</xsl:variable>
       

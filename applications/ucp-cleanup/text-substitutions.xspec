@@ -2,7 +2,21 @@
 <x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
 stylesheet="ucp-text-macros.xsl"  xmlns="http://www.w3.org/1999/xhtml">
 
-<x:scenario label="Big Grab Bag">
+  <x:scenario label="a">
+    <x:context>
+      <body>
+        <p>baby <b>bold</b></p>
+        <p>"'quote'"</p>
+      </body>
+    </x:context>
+    <x:expect label="quotes substituted including hair spaces char 200A">
+      <body>
+        <p>baby <b>bold</b></p>
+        <p>“ ‘quote’ ”</p>
+      </body>
+    </x:expect>
+  </x:scenario>
+  <x:scenario label="Big Grab Bag">
   <x:context>
     <html>
       <head>
@@ -45,7 +59,7 @@ stylesheet="ucp-text-macros.xsl"  xmlns="http://www.w3.org/1999/xhtml">
             <p>sentence with punctuations separated by space ,</p>
             <p>sentence with punctuations separated by space ;</p>
             <p>sentence with punctuations separated by space ?</p>
-            <p>sentence with punctuations separated by 3 spaces ?</p>
+            <p>sentence with punctuations separated by 3 spaces   ?</p>
             <p><!-- empty --></p>
             <p><!-- empty --></p>
             <p><b>this is all bold except for the period</b>.</p>
@@ -78,46 +92,8 @@ stylesheet="ucp-text-macros.xsl"  xmlns="http://www.w3.org/1999/xhtml">
     </html>
     
   </x:context>
-  <x:expect label="With links marked up in line">
-    <html>
-      <head>
-        <meta charset="UTF-8" />
-      </head>
-      <body>
-        <div>
-          <p>
-            <b>Here's some</b>
-            <b> bold for</b>
-            <b>you</b>.</p>
-          <h1>Substitution macros</h1>
-          <p>...the lion sleeps tonight...</p>
-          <p>
-            <a href="http://www.wendellpiez.com">www.wendellpiez.com</a>
-          </p>
-          <p>there's a file at ... file:/D:/Work/Projects/Customers/Coko/Data/url-reading-testing.html</p>
-          <p>Hyperlink inferencing might work on any domain and many file formats</p>
-          <p>
-            <a href="http://http:where.are.we.now.com">http:where.are.we.now.com</a>
-          </p>
-          <p>Here's a pretty insane one: <a href="http://www5.iadb.org/mif/ProgramsandProjects/AccesstoFinance/Remittances/tabid/215/language/en-US/Default.aspx">http://www5.iadb.org/mif/ProgramsandProjects/AccesstoFinance/Remittances/tabid/215/language/en-US/Default.aspx</a> okay?</p>
-          <p>
-            <a href="http://www.nmta.us/site/page.php?347">http://www.nmta.us/site/page.php?347</a>
-          </p>
-          <p>
-            <a href="http://www.profeco.gob.mx/envio/cuadros.asp">http://www.profeco.gob.mx/envio/cuadros.asp</a>
-          </p>
-          <p>
-            <a href="ftp://ftp.my.site.org">ftp://ftp.my.site.org</a> is also a link!</p>
-          <p>
-            <a href="http://www.ime.gob.mx/ime2/images/educacion_financiera/acuerdo_bancos_consulados.pdf">http://www.ime.gob.mx/ime2/images/educacion_financiera/acuerdo_bancos_consulados.pdf</a>
-          </p>
-          <p>and finally we have ... <a href="http://sccounty01.co.santa-cruz.ca.us/bds/Govstream/ASP/Display/PdfFinder.asp?Type=Agenda&amp;MeetingDate=20020618&amp;Filename=051.pdf">http://sccounty01.co.santa-cruz.ca.us/bds/Govstream/ASP/Display/PdfFinder.asp?Type=Agenda&amp;MeetingDate=20020618&amp;Filename=051.pdf</a>
-          </p>
-          <p>Here's my home page: <a href="http://www.piez.org/wendell">http://www.piez.org/wendell</a>
-          </p> also <a href="http://pellucidliterature.org">pellucidliterature.org</a>.
-        </div>
-      </body>
-    </html>
+  <x:expect label="Grab Bag of Substitutions">
+    
   </x:expect>
 </x:scenario>
 

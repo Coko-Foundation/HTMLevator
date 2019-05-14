@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?><html xmlns:test="http://www.jenitennison.com/xslt/unit-test" xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <title>Test Report for C:/Users/Wendell/Documents/Gitlab/HTMLevator/applications/ucp-cleanup/ucp-text-macros.xsl (passed: 1 / pending: 0 / failed: 1 / total: 2)</title>
+      <link rel="stylesheet" type="text/css" href="file:/C:/Users/Wendell/AppData/Roaming/com.oxygenxml/extensions/v20.1/frameworks/https___raw.githubusercontent.com_xspec_oXygen_XML_editor_xspec_support_master_build_update_site.xml/xspec.support-1.2.1/src/reporter/test-report.css" />
+   </head>
+   <body>
+      <h1>Test Report</h1>
+      <p>Stylesheet: <a href="file:/C:/Users/Wendell/Documents/Gitlab/HTMLevator/applications/ucp-cleanup/ucp-text-macros.xsl">C:/Users/Wendell/Documents/Gitlab/HTMLevator/applications/ucp-cleanup/ucp-text-macros.xsl</a></p>
+      <p>XSpec: <a href="file:/C:/Users/Wendell/Documents/Gitlab/HTMLevator/applications/ucp-cleanup/text-substitutions.xspec">C:/Users/Wendell/Documents/Gitlab/HTMLevator/applications/ucp-cleanup/text-substitutions.xspec</a></p>
+      <p>Tested: 12 May 2019 at 16:42</p>
+      <h2>Contents</h2>
+      <table class="xspec">
+         <col width="75%" />
+         <col width="6.25%" />
+         <col width="6.25%" />
+         <col width="6.25%" />
+         <col width="6.25%" />
+         <thead>
+            <tr>
+               <th></th>
+               <th class="totals">passed: 1</th>
+               <th class="totals">pending: 0</th>
+               <th class="totals">failed: 1</th>
+               <th class="totals">total: 2</th>
+            </tr>
+         </thead>
+         <tbody>
+            <tr class="successful">
+               <th><a href="#d3e4">a</a></th>
+               <th class="totals">1</th>
+               <th class="totals">0</th>
+               <th class="totals">0</th>
+               <th class="totals">1</th>
+            </tr>
+            <tr class="failed">
+               <th><a href="#d3e61">Big Grab Bag</a></th>
+               <th class="totals">0</th>
+               <th class="totals">0</th>
+               <th class="totals">1</th>
+               <th class="totals">1</th>
+            </tr>
+         </tbody>
+      </table>
+      <div id="d3e4">
+         <h2 class="successful">a<span class="scenario-totals">passed: 1 / pending: 0 / failed: 0 / total: 1</span></h2>
+         <table class="xspec" id="t-d3e4">
+            <col width="75%" />
+            <col width="25%" />
+            <tbody>
+               <tr class="successful">
+                  <th>a</th>
+                  <th>passed: 1 / pending: 0 / failed: 0 / total: 1</th>
+               </tr>
+               <tr class="successful">
+                  <td>quotes substituted including hair spaces char 200A</td>
+                  <td>Success</td>
+               </tr>
+            </tbody>
+         </table>
+      </div>
+      <div id="d3e61">
+         <h2 class="failed">Big Grab Bag<span class="scenario-totals">passed: 0 / pending: 0 / failed: 1 / total: 1</span></h2>
+         <table class="xspec" id="t-d3e61">
+            <col width="75%" />
+            <col width="25%" />
+            <tbody>
+               <tr class="failed">
+                  <th>Big Grab Bag</th>
+                  <th>passed: 0 / pending: 0 / failed: 1 / total: 1</th>
+               </tr>
+               <tr class="failed">
+                  <td><a href="#d3e496">Grab Bag of Substitutions</a></td>
+                  <td>Failure</td>
+               </tr>
+            </tbody>
+         </table>
+         <h3 id="d3e61">Big Grab Bag</h3>
+         <h4 id="d3e496">Grab Bag of Substitutions</h4>
+         <table class="xspecResult">
+            <thead>
+               <tr>
+                  <th>Result</th>
+                  <th>Expected Result</th>
+               </tr>
+            </thead>
+            <tbody>
+               <tr>
+                  <td><pre>&lt;<span class="diff">html</span> xmlns="http://www.w3.org/1999/xhtml"&gt;
+   &lt;<span class="diff">head</span>&gt;
+      &lt;<span class="diff">meta</span> <span class="diff">charset</span>="UTF-8" /&gt;
+   &lt;/head&gt;
+   &lt;<span class="diff">body</span>&gt;
+      &lt;<span class="diff">div</span> <span class="diff">class</span>="docx-body"&gt;
+         &lt;<span class="diff">p</span>&gt;
+            &lt;<span class="diff">span</span> <span class="diff">class</span>="tab"&gt;<span class="diff">&lt;-- tab --&gt;</span>&lt;/span&gt;
+         &lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">Paragraph above is just a tab</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">“ ‘quote’ ”</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">‘ “quote” ’</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">‘ “quote” ’</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">‘ “quote” ’</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">“ “quote” ’</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">—”</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">“—</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">' quotation '</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">&lt;-- empty --&gt;</span>&lt;/p&gt;
+         &lt;<span class="diff">h2</span> <span class="diff">style</span>="font-family: Helvetica; font-weight: bold"&gt;<span class="diff">These work:</span>&lt;/h2&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">“straight quotes”</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">straight apostrophe’</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">don’t</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">don’t</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">don’t</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">‘simple’</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">‘quote’</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">“quote”</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">‘qoutation’</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">“quotation”</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">‘quotation’</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">“quotation”</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">“quotation”</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">“quotation”</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">&lt;-- empty --&gt;</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">sentence with punctuations separated by space.</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">sentence with punctuations separated by space!</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">sentence with punctuations separated by space,</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">sentence with punctuations separated by space,</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">sentence with punctuations separated by space;</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">sentence with punctuations separated by space?</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">sentence with punctuations separated by 3 spaces?</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">&lt;-- empty --&gt;</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">&lt;-- empty --&gt;</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;
+            &lt;<span class="diff">b</span>&gt;<span class="diff">this is all bold except for the period.</span>&lt;/b&gt;
+         &lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;
+            &lt;<span class="diff">i</span>&gt;<span class="diff">this is all italics except for the period.</span>&lt;/i&gt;
+         &lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;
+            &lt;<span class="diff">span</span> <span class="diff">style</span>="font-family: Helvetica"&gt;
+               &lt;<span class="diff">u</span>&gt;<span class="diff">this is all underlined</span>&lt;/u&gt;
+            &lt;/span&gt;
+            &lt;<span class="diff">a</span> <span class="diff">class</span>="bookmarkStart"
+              <span class="diff">id</span>="docx-bookmark_0"&gt;<span class="diff">&lt;-- bookmark ='_GoBack'--&gt;</span>&lt;/a&gt;
+            &lt;<span class="diff">a</span> <span class="diff">href</span>="#docx-bookmark_0"&gt;<span class="diff">&lt;-- bookmark end --&gt;</span>&lt;/a&gt;
+            &lt;<span class="diff">span</span> <span class="diff">style</span>="font-family: Helvetica"&gt;
+               &lt;<span class="diff">u</span>&gt;<span class="diff"> except for the period.</span>&lt;/u&gt;
+            &lt;/span&gt;
+         &lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">&lt;-- empty --&gt;</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">Summer of ’69</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">Summer of ’69</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">&lt;-- empty --&gt;</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">W. E. B. Dubois</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">E. B. White</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">&lt;-- empty --&gt;</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">U.S.</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">D.C.</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">A.M.</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">P.M.</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">A.D.</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">B.C.</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">B.C.E.</span>&lt;/p&gt;
+         &lt;<span class="diff">p</span>&gt;<span class="diff">A.C.E.</span>&lt;/p&gt;
+      &lt;/div&gt;
+   &lt;/body&gt;
+&lt;/html&gt;</pre></td>
+                  <td><pre>()</pre></td>
+               </tr>
+            </tbody>
+         </table>
+      </div>
+   </body>
+</html>

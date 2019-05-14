@@ -57,11 +57,11 @@
   <!-- $space is (plain) space and LF, no tab -->
   <xsl:variable as="xs:string" name="space">[&#x20;&#xA;]</xsl:variable>
   
-  <xsl:variable name="operations" expand-text="yes" as="element(xsw:sequence)">
+  <xsl:variable name="operations-stub" expand-text="yes" as="element(xsw:sequence)">
     <sequence xmlns="http://coko.foundation/xsweet"/>
   </xsl:variable>
       
-  <xsl:variable name="operations-real" expand-text="yes" as="element(xsw:sequence)">
+  <xsl:variable name="operations" expand-text="yes" as="element(xsw:sequence)">
     <sequence xmlns="http://coko.foundation/xsweet">
       <!-- Two adjacent hyphens become an em dash: "\-\-" (escaped in regex) becomes "—" -->
       <match replace="&#x2014;">\-\-</match>
@@ -138,7 +138,7 @@
       <match replace="B.C.">B\.&#xA0;C\.</match>
 
       <!-- subsequence to perform all quotation mark munging -->
-      <!--<munge-quotes/>-->
+      <munge-quotes/>
       
       
       <!-- Punctuation-related cleanup - spaces before certain punctuation signs -    -->
@@ -162,15 +162,20 @@
     </xsl:apply-templates>
   </xsl:template>
   
+  
+<!-- NB THE FOLLOWING IS EXPERIMENTAL WORKS ONLY ON SOME INPUTS note 'inactive' mode -->
 <!-- To handle overlap problems within paragraphs, we are doing the sneakiest thing ever. -->
 <!-- We match paragraphs and process them to perform all text-node level replacements.
      The result is an XML tree (representing the result).
      We then post-process this tree by producing a string result of operating a new series of  replacements
     on the string.
   Then we rewrite our temporary tree using the new string to replace its text nodes, node by node, using sibling recursion
-  and a (tunneled) parameter. -->
+  and a (tunneled) parameter.
   
-  <xsl:template match="p">
+  This works as long as there is one-for-one correspondence in string length between
+    input and output character strings.-->
+  
+  <xsl:template match="p" mode="inactive">
     <xsl:variable name="result-tree">
       <xsl:next-match/>
     </xsl:variable>
@@ -193,10 +198,12 @@
     
 <!-- Now for the magic - we rewrite $result-tree except stitching the replacement string in to replace its values. -->
 <!-- This is about Level 20 XSLT -    -->
-    
-    <xsl:apply-templates select="$result-tree" mode="stitch">
+    <xsl:copy>
+    <xsl:copy-of select="$munged-string"/>
+    </xsl:copy>
+    <!--<xsl:apply-templates select="$result-tree" mode="stitch">
       <xsl:with-param name="thread" select="$munged-string" tunnel="yes"/>
-    </xsl:apply-templates>
+    </xsl:apply-templates>-->
   </xsl:template>
 
   <xsl:template match="document-node()" mode="stitch">
@@ -357,7 +364,7 @@
   
   <xsl:template match="xsw:splice" xpath-default-namespace="http://coko.foundation/xsweet">
     <!-- Inside this template, path 'prae' amounts to 'xsw:prae'   -->
-    <xsl:param name="original" required="yes" as="text()"/>
+    <xsl:param name="original" required="yes" as="text()?"/>
     <xsl:param name="str" required="yes" as="xs:string"/>
     
     <xsl:variable name="ahead" select="string-join($original/xsw:container(.)/descendant::text()[. &lt;&lt; $original],'')"/>
@@ -438,7 +445,7 @@
   <xsl:variable name="apos"     as="xs:string">'</xsl:variable>
   <!--<xsl:variable name="quotapos" as="xs:string">['"]</xsl:variable>-->
   
-  <xsl:variable name="quote-operations" as="element(xsw:sequence)" expand-text="true">
+  <xsl:variable name="quote-operations" as="element(xsw:sequence)">
     <xsw:sequence>
       
       <!-- Alex's sequence - first, reduce all left- and right-facing quotations marks with their 'straight' analog
@@ -447,7 +454,7 @@
           u201c and u201d -> u0022
           also ` and `` to their respective u0027 and u0022
 -->
-      <xsw:match replace="{$apos}" >[&lsquo;&rsquo;]</xsw:match>
+      <xsw:match replace="{$apos}">[&lsquo;&rsquo;]</xsw:match>
       <xsw:match replace="{$quot}" >[&ldquo;&rdquo;]</xsw:match>
       <xsw:match replace="{$quot}" >``</xsw:match>
       <xsw:match replace="{$apos}" >`</xsw:match>
@@ -463,19 +470,19 @@
           -->
       
       <!-- $livechar is any character except a space or quotation mark (open, close or straight) -->
-      <xsl:variable name="livechar">[^\s\p{{Ps}}\p{{Pe}}"']</xsl:variable>
+      <xsl:variable name="livechar">[^\s\p{Ps}\p{Pe}"']</xsl:variable>
       <xsl:variable name="singles">['&rsquo;&lsquo;]</xsl:variable>
       <xsl:variable name="doubles">["&rdquo;&ldquo;]</xsl:variable>
       
-      <xsw:match replace="&ldquo;$1">"({$livechar})</xsw:match>
-      <xsw:match replace="$1&rdquo;">({$livechar})["&ldquo;]</xsw:match>
+      <xsw:match replace="&ldquo;$1" xsl:expand-text="true">"({$livechar})</xsw:match>
+      <xsw:match replace="$1&rdquo;" xsl:expand-text="true">({$livechar})["&ldquo;]</xsw:match>
 
-      <xsw:match replace="$1&rsquo;">({$livechar})'</xsw:match>
-      <xsw:match replace="&lsquo;$1">'({$livechar})</xsw:match>
+      <xsw:match replace="$1&rsquo;" xsl:expand-text="true">({$livechar})'</xsw:match>
+      <xsw:match replace="&lsquo;$1" xsl:expand-text="true">'({$livechar})</xsw:match>
       
       <!--  now the combinations   -->
-      <xsw:match replace="&ldquo;$1">{$doubles}([&lsquo;&ldquo;])</xsw:match>
-      <xsw:match replace="$1&rdquo;">([&rsquo;&rdquo;]){$doubles}</xsw:match>
+      <xsw:match replace="&ldquo;$1" xsl:expand-text="true">{$doubles}([&lsquo;&ldquo;])</xsw:match>
+      <xsw:match replace="$1&rdquo;" xsl:expand-text="true">([&rsquo;&rdquo;]){$doubles}</xsw:match>
       
       <!-- Inserting hair spaces between *certain* pairings now     -->
       <xsw:match replace="&ldquo;&#x200a;&ldquo;">&ldquo;&ldquo;</xsw:match>
@@ -494,21 +501,20 @@
             " 'em" or " ‘em" (space+u0027+"em" or space+u2019+"em") -> " ’em" (space+u2019+"em")
             "'n'" or "'n'" (u0027+"n"+u0027 or u2018+"n"+u2018) -> "’n’" (u2019+"n"+u2019)"
             " 'tis" (space+u0027+"tis" or space+u2018+"tis") -> " ’tis" (space+u2019+"tis")-->
-      <xsw:match replace="&rsquo;$1">{$singles}(\d)</xsw:match>               
-      <xsw:match replace="&rsquo;em">{$singles}em</xsw:match>          
-      <xsw:match replace="&rsquo;n&rsquo;">{$singles}n{$singles}</xsw:match>          
-      <xsw:match replace="&rsquo;$1">{$singles}([Tt](wa|i)s\s)</xsw:match>          
-      
-    </xsw:sequence>
+      <xsw:match replace="&rsquo;$1" xsl:expand-text="true">{$singles}(\d)</xsw:match>               
+      <xsw:match replace="&rsquo;em" xsl:expand-text="true">{$singles}em</xsw:match>          
+      <xsw:match replace="&rsquo;n&rsquo;" xsl:expand-text="true">{$singles}n{$singles}</xsw:match>          
+      <xsw:match replace="&rsquo;$1" xsl:expand-text="true">{$singles}([Tt](wa|i)s\s)</xsw:match>         </xsw:sequence>
   </xsl:variable>
+  
   
   <xsl:template match="xsw:munge-quotes">
     <xsl:param name="original" required="yes" as="text()"/>
     <xsl:param name="str"      required="yes" as="xs:string"/>
     
     <xsl:apply-templates select="$quote-operations">
-      <xsl:with-param name="starting" select="$str"/>
       <xsl:with-param name="original" select="$original"/>
+      <xsl:with-param name="starting"      select="$str"/>
     </xsl:apply-templates>
   </xsl:template>
   

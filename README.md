@@ -1,6 +1,6 @@
 XSLT transformations for enhancement of HTML Typescript (as emitted by XSweet).
 
-For comprehensive HTMLevator documentation, visit http://xsweet.coko.foundation/htmlevator.
+For comprehensive HTMLevator documentation, visit https://xsweet.org/htmlevator/.
 
 See project roadmap information at https://gitlab.coko.foundation/XSweet/XSweet.
 

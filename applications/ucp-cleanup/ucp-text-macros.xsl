@@ -288,11 +288,11 @@
     <xsl:choose>
       <xsl:when test="matches(.,'\S')">
         <xsl:variable name="replacement" select="if (exists(@replace)) then string(@replace) else ''"/>
-        <xsl:message>
+        <!-- <xsl:message>
           <xsl:value-of select=" '[' || $str || ']'"/>
           <xsl:text> : </xsl:text>
           <xsl:value-of select="string(.)"/>
-        </xsl:message>
+        </xsl:message> -->
         <xsl:sequence select="replace($str,string(.),$replacement, 's')"/>
       </xsl:when>
       <xsl:otherwise>
@@ -572,12 +572,12 @@
     <xsl:sequence select="string(.)"/>
   </xsl:template>
   
-  <xsl:template match="xsw:message">
+  <!-- <xsl:template match="xsw:message">
     <xsl:param name="str" required="yes" as="xs:string"/>
     <xsl:message>
       <xsl:value-of select="."/>
     </xsl:message>
-  </xsl:template>
+  </xsl:template> -->
   
   <!-- returns the closest ancestor p or p-like (block) object -->
   <xsl:function name="xsw:container" as="element()?">

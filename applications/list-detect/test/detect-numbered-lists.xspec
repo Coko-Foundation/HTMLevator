@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec" stylesheet="../detect-numbered-lists.xsl"
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:xsw="http://coko.foundation/xsweet">
+
+  <x:scenario>
+  <x:label>Basic</x:label>
+  <x:context>
+    <div class="docx-body">
+      <p>Not inside a list</p>
+      <p>1. Here's a list.</p>
+      <p>2. With a second item.</p>
+      <p>3. And a third like like this.</p>
+    </div>
+  </x:context>
+  <x:expect label="as list items">
+    <div class="docx-body">
+      <p>Not inside a list</p>
+      <xsw:list level="0" >
+        <p>1. Here's a list.</p>
+        <p>2. With a second item.</p>
+        <p>3. And a third like like this.</p>
+      </xsw:list>
+    </div>
+  </x:expect>
+</x:scenario>
+</x:description>

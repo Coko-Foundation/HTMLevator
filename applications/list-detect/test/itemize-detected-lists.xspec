@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec" stylesheet="../itemize-detected-lists.xsl"
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:xsw="http://coko.foundation/xsweet">
+
+  <x:scenario label="convert xsw:list">
+    <x:context>
+      <div class="docx-body">
+        <p>Not inside a list</p>
+        <xsw:list level="0" >
+          <p>1. Here's a list.</p>
+          <p>2. With a second item.</p>
+          <p>3. And a third like like this.</p>
+        </xsw:list>
+      </div>
+    </x:context>
+    <x:expect label="into ol/lis">
+      <div class="docx-body">
+        <p>Not inside a list</p>
+        <ol>
+           <li>
+              <p>1. Here's a list.</p>
+           </li>
+           <li>
+              <p>2. With a second item.</p>
+           </li>
+           <li>
+              <p>3. And a third like like this.</p>
+           </li>
+        </ol>
+     </div>
+    </x:expect>
+  </x:scenario>
+</x:description>

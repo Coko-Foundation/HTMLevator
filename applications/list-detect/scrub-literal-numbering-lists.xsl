@@ -12,8 +12,18 @@
 
 <!-- find all li:p s and scrub the leading numeral(s) + . + ws -->
   <xsl:template match="li/p[1]">
-    <xsl:value-of select='replace(., "^\s*\d+\.\s+", "")'/>
+    <!-- Choose added to remove the leading numerals from start of the text() -->
+    <xsl:choose>
+      <xsl:when test="p[1]/text()[1]">
+        <xsl:value-of select='replace(., "^\s*\d+\.\s+", "")'/>    
+      </xsl:when>
+      <xsl:when test="p[1]/*/text()[1]">
+        <xsl:value-of select='replace(., "^\s*\d+\.\s+", "")'/>    
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:apply-templates />
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
-
 </xsl:stylesheet>
  

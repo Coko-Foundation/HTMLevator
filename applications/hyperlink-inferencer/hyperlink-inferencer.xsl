@@ -39,7 +39,7 @@
 
     <xsl:variable name="tighter" as="xs:string" expand-text="true">(\p{{P}})({$country-codes}|{$tlds})(\p{{P}}|$)</xsl:variable>
 
-    <xsl:analyze-string select="." regex="([\p{{P}}-[/]]$)|([\p{{P}}-[/]]?\s+)">
+    <xsl:analyze-string select="." regex="([\p{{P}}-[/]]?\s+[\p{{P}}-[/]])|([\p{{P}}-[/]])$">
       <xsl:matching-substring>
         <xsl:value-of select="."/>
       </xsl:matching-substring>

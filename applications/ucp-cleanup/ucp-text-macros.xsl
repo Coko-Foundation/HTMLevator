@@ -4,6 +4,11 @@
 <!ENTITY rsquo "&#x2019;" >
 <!ENTITY ldquo "&#x201c;" >
 <!ENTITY rdquo "&#x201d;" >
+<!ENTITY lowquo "&#x201e;" >
+<!ENTITY frldquo "&#x300a;" >
+<!ENTITY frrdquo "&#x300b;" >
+<!ENTITY frlsquo "&#x3008;" >
+<!ENTITY frrsquo "&#x3009;" >
 
 ]>
 <xsl:stylesheet version="3.0"
@@ -471,8 +476,8 @@
       
       <!-- $livechar is any character except a space or quotation mark (open, close or straight) -->
       <xsl:variable name="livechar">[^\s\p{Ps}\p{Pe}"']</xsl:variable>
-      <xsl:variable name="singles">['&rsquo;&lsquo;]</xsl:variable>
-      <xsl:variable name="doubles">["&rdquo;&ldquo;]</xsl:variable>
+      <xsl:variable name="singles">['&rsquo;&lsquo;&frlsquo;&frrsquo;]</xsl:variable>
+      <xsl:variable name="doubles">["&rdquo;&ldquo;&lowquo;&frldquo;&frrdquo;]</xsl:variable>
       
       <xsw:match replace="&ldquo;$1" xsl:expand-text="true">"({$livechar})</xsw:match>
       <xsw:match replace="$1&rdquo;" xsl:expand-text="true">({$livechar})["&ldquo;]</xsw:match>

@@ -22,7 +22,8 @@
     </i>
   </xsl:template>
   
-  <xsl:template match="key('elements-by-propertyValue','font-weight: bold')[self::p] |
+	<!-- Taking out the section below because we now want bold and underline to show up as themselves! -->
+  <!--<xsl:template match="key('elements-by-propertyValue','font-weight: bold')[self::p] |
                        key('elements-by-propertyValue','text-decoration: underline')[self::p]">
     <xsl:copy>
       <xsl:copy-of select="@* except @style"/>
@@ -32,7 +33,7 @@
       </xsl:call-template>
       <xsl:apply-templates/>
     </xsl:copy>
-  </xsl:template>
+  </xsl:template>-->
   
   <xsl:key name="elements-by-propertyValue" match="*[matches(@style,'\S')]" use="xsw:style-propertyValues(.)"/>
   

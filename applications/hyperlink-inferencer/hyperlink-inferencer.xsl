@@ -39,12 +39,17 @@
 
     <xsl:variable name="tighter" as="xs:string" expand-text="true">(\p{{P}})({$country-codes}|{$tlds})(\p{{P}}|$)</xsl:variable>
 
-    <xsl:analyze-string select="." regex="([\p{{P}}-[/]]$)|([\p{{P}}-[/]]?\s+)">
+    <xsl:analyze-string select="." regex="([\p{{P}}-[/]])$|([\p{{P}}-[/]]?\s+[\p{{P}}-[/]])">
       <xsl:matching-substring>
         <xsl:value-of select="."/>
       </xsl:matching-substring>
       <xsl:non-matching-substring>
-          <xsl:choose>
+        <xsl:analyze-string select="." regex="([\p{{P}}-[/]]$)|([\p{{P}}-[/]]?\s+)">
+          <xsl:matching-substring>
+            <xsl:value-of select="."/>
+          </xsl:matching-substring>
+          <xsl:non-matching-substring>
+              <xsl:choose>
             <!-- skip file URIs and false hits on TLDs like 'catpic.jpg' -->
             <xsl:when test="matches(.,'file:/') or not(matches(.,$tighter))">
               <xsl:value-of select="."/>
@@ -58,7 +63,9 @@
             <xsl:otherwise>
               <xsl:value-of select="."/>
             </xsl:otherwise>
-          </xsl:choose>
+          </xsl:choose>  
+          </xsl:non-matching-substring>
+        </xsl:analyze-string>
       </xsl:non-matching-substring>
     </xsl:analyze-string>
   </xsl:template>
